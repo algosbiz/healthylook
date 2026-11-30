@@ -427,7 +427,7 @@ export const treatmentSections: Record<string, TreatmentSection[]> = {
             "Radiofrequency (RF) treatments help address these changes by using electrical energy to generate controlled heat within the skin. RF has been used in aesthetic medicine for more than 20 years. When the heat reaches the dermis, it causes existing collagen fibres to contract and stimulates the production of new collagen and elastin.",
             "However, the depth at which RF energy works depends partly on its frequency. Conventional single-frequency RF treatments mainly target more superficial skin layers, while facial ageing also affects deeper tissues, including the SMAS (superficial musculoaponeurotic system).",
             "XERF addresses this by combining two frequencies: 6.78 MHz and a lower 2 MHz. This allows the treatment to deliver energy across superficial, middle and deeper skin layers in a single session. It aims to improve skin tightness and provide a mild lifting effect while preserving natural facial fat.",
-            "This is also supported by early research. A 2025 preclinical study of this type of dual-frequency RF found no evidence of fat cell death. Similarly, a small 2026 clinical study of XERF found no evidence of fat loss or significant net changes in facial volume after three months.",
+            "This is also supported by early research. A 2025 preclinical study of this type of dual-frequency RF found no evidence of fat cell death. Similarly, a 2026 clinical study of XERF found no evidence of fat loss or significant net changes in facial volume after three months.",
           ],
         },
       ],

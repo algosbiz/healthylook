@@ -16,7 +16,9 @@ import {
 } from "@/sanity/lib/content";
 import { sanityImageUrl } from "@/sanity/lib/image";
 import BreadcrumbJsonLd, { PageBreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd";
+import FaqJsonLd from "@/components/shared/FaqJsonLd";
 import { BLOG_CRUMB, HOME_CRUMB, toHeroCrumbs } from "@/lib/breadcrumbs";
+import { faqsFromPortableText } from "@/lib/faq-schema";
 
 /**
  * The clinic's long-form articles, at the same top-level URLs the live site
@@ -159,6 +161,7 @@ export default async function ArticlePage({
     return (
       <>
         <BreadcrumbJsonLd trail={trail} />
+        <FaqJsonLd faqs={faqsFromPortableText(sanityPost.body)} />
         <PageHero
           eyebrow={sanityPost.categories?.[0]?.title || "Our Blog"}
           title={sanityPost.title}
