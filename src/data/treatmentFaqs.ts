@@ -280,7 +280,7 @@ export const treatmentFaqs: Record<string, TreatmentFaq[]> = {
     {
       question: "Will XERF make my face lose fat?",
       answer:
-        "No. A 2025 preclinical study of dual-frequency monopolar RF found no evidence of fat cell death, and a small 2026 clinical study of XERF found no evidence of fat loss or significant net changes in facial volume at 3 months.",
+        "No. A 2025 preclinical study of dual-frequency monopolar RF found no evidence of fat cell death, and a 2026 clinical study of XERF found no evidence of fat loss or significant net changes in facial volume at 3 months.",
     },
     {
       question: "Is XERF safe for dark skin?",
