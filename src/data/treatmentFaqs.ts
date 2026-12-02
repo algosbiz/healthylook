@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/types";
+
 // Real FAQ content, extracted verbatim from each treatment page on
 // healthylook-aesthetic.com.
 //
@@ -16,7 +18,17 @@
 //
 // Keyed by the treatment's slug in src/data/treatments.ts.
 
-export type TreatmentFaq = { question: string; answer: string };
+export type TreatmentFaq = {
+  question: string;
+  /** Plain text. Always set: the FAQPage JSON-LD needs a string. */
+  answer: string;
+  /**
+   * The answer as written in Studio, when it came from Sanity. The page
+   * renders this, so a link an editor adds to an answer stays a link; the
+   * plain `answer` above is what the structured data uses.
+   */
+  answerBlocks?: PortableTextBlock[];
+};
 
 export const treatmentFaqs: Record<string, TreatmentFaq[]> = {
   "botox": [

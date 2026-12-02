@@ -124,7 +124,7 @@ export async function getSanityPostSlugs(): Promise<string[]> {
 
 export type SanityTreatmentExtras = {
   sections: TreatmentSection[];
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{ question: string; answer: string; answerBlocks?: PortableTextBlock[] }>;
   /** Empty means the treatment renders no journey section — see journeyStep. */
   journey: JourneyStep[];
   featuredOnHomepage?: boolean;
@@ -259,7 +259,10 @@ export async function getSanityTreatments(): Promise<
       sections: toTreatmentSections(document.sections),
       faqs: (document.faqs ?? []).map((item) => ({
         question: item.question,
+        // Plain text for the FAQPage JSON-LD; the blocks for the page, so
+        // links written in Studio survive (they were being flattened away).
         answer: portableTextToPlainText(item.answer),
+        answerBlocks: item.answer,
       })),
       journey: (document.journey ?? []).map((step) => ({
         label: step.label,

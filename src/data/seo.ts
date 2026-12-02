@@ -153,7 +153,7 @@ export const TREATMENT_SEO: Record<string, PageSeo> = {
   // this file wherever it has a value, so live does not change until the
   // same copy is entered in Studio.
   xerf: {
-    title: "XERF in Ubud, Bali | Doctor-Led Skin Tightening",
+    title: "XERF Treatment in Bali | Doctor-Led Skin Tightening, Ubud",
     description:
       "Lift and tighten your skin with XERF in Bali, performed by our doctors in Ubud. Personalized protocol, no needles, no downtime and free Bali transfer.",
   },
