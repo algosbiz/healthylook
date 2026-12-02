@@ -622,6 +622,17 @@ html {
 }
 
 /*
+ * Held still until <MarqueeClone> has added the track's second copy, so
+ * the loop starts with both halves present and in step. Unlayered on
+ * purpose: it has to beat the `animate-*` utilities, whose `animation`
+ * shorthand resets play-state to running.
+ */
+[data-marquee-pending],
+[data-marquee-pending] * {
+  animation-play-state: paused !important;
+}
+
+/*
  * The testimonial wall runs two rows of the same keyframe in opposite
  * directions. The tempos are deliberately not multiples of each other: two
  * rows at the same speed read as one solid block sliding sideways, which is

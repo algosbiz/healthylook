@@ -3,6 +3,7 @@ import SanityImage from "@/components/ui/SanityImage";
 import { isSanityHostedImage } from "@/sanity/lib/image";
 import Reveal from "@/components/ui/Reveal";
 import Container from "@/components/ui/Container";
+import MarqueeClone from "@/components/ui/MarqueeClone";
 import { getPartners } from "@/lib/site-content";
 import { curatedCopy, type SectionCopy } from "@/data/sectionCopy";
 import type { HeadingLevel } from "@/lib/headings";
@@ -17,8 +18,9 @@ import type { HeadingLevel } from "@/lib/headings";
  * genuine evidence available without asserting outcomes.
  *
  * The marquee is CSS-only (`@keyframes marquee` in globals.css). The list
- * is duplicated in the markup and the track translates -50%, which is what
- * makes the loop seamless; the duplicate is `aria-hidden` so screen
+ * is rendered once on the server and <MarqueeClone> adds the second copy
+ * in the browser (the loop needs two, and a server-rendered duplicate was
+ * ~34 KB of HTML on every page). The copy is `aria-hidden` so screen
  * readers hear each brand once. It pauses on hover, and
  * `prefers-reduced-motion` stops it entirely — a permanently moving
  * element is one of the clearest accessibility failures available, and
@@ -65,6 +67,7 @@ export default async function Partners({
 
       <Reveal delay={100}>
         <div
+          data-marquee-pending=""
           className="group relative mt-10 flex overflow-hidden"
           style={{
             maskImage:
@@ -73,10 +76,7 @@ export default async function Partners({
               "linear-gradient(to right, transparent, black 7%, black 93%, transparent)",
           }}
         >
-          {[0, 1].map((copy) => (
-            <ul
-              key={copy}
-              aria-hidden={copy === 1 ? "true" : undefined}
+          <ul
               className="flex shrink-0 animate-marquee items-center gap-12 pr-12 group-hover:[animation-play-state:paused] lg:gap-16 lg:pr-16"
             >
               {partners.map((partner) => {
@@ -85,21 +85,23 @@ export default async function Partners({
                 // as every other CMS image rather than Vercel's optimizer.
                 const Logo = isSanityHostedImage(partner.logo) ? SanityImage : Image;
                 return (
-                <li key={`${copy}-${partner.name}`} className="shrink-0">
+                <li key={partner.name} className="shrink-0">
                   <Logo
                     unoptimized={!isSanityHostedImage(partner.logo)}
                     src={partner.logo}
                     alt={partner.name}
-                    width={250}
-                    height={250}
-                    sizes="120px"
+                    // Shown 64–80px tall. A fixed width with no `sizes` gives
+                    // a 1x/2x srcset (120w/208w) instead of eleven
+                    // candidates up to 1920w for a logo this small.
+                    width={96}
+                    height={96}
                     className="h-16 w-auto object-contain opacity-90 transition-opacity duration-500 hover:opacity-100 lg:h-20"
                   />
                 </li>
                 );
               })}
             </ul>
-          ))}
+          <MarqueeClone />
         </div>
       </Reveal>
     </section>

@@ -6,6 +6,7 @@ import { type Testimonial } from "@/data/testimonials";
 import { getFeaturedTestimonials } from "@/lib/site-content";
 import { curatedCopy, type SectionCopy } from "@/data/sectionCopy";
 import type { HeadingLevel } from "@/lib/headings";
+import MarqueeClone from "@/components/ui/MarqueeClone";
 
 /**
  * SECTION 09 — TESTIMONIALS
@@ -147,24 +148,27 @@ function MarqueeRow({
   return (
     <div className="group marquee-mask overflow-hidden" aria-hidden="true">
       <div
+        // Paused until <MarqueeClone> has built the second half — see there.
+        data-marquee-pending=""
         className={`flex w-max group-hover:[animation-play-state:paused] ${
           reverse ? "animate-marquee-quotes-reverse" : "animate-marquee-quotes"
         }`}
       >
-        {[0, 1].map((copy) => (
-          <div key={copy} className="flex shrink-0">
-            {half.map((testimonial, index) => (
-              <QuoteCard
-                key={`${copy}-${index}-${testimonial.id}`}
-                testimonial={testimonial}
-                // The gap lives on the card, not on the flex container: a
-                // container gap would also sit between the two halves and
-                // put the loop 24px out of step every cycle.
-                className="mr-6 w-quote-card shrink-0"
-              />
-            ))}
-          </div>
-        ))}
+        <div className="flex shrink-0">
+          {half.map((testimonial, index) => (
+            <QuoteCard
+              key={`${index}-${testimonial.id}`}
+              testimonial={testimonial}
+              // The gap lives on the card, not on the flex container: a
+              // container gap would also sit between the two halves and
+              // put the loop 24px out of step every cycle.
+              className="mr-6 w-quote-card shrink-0"
+            />
+          ))}
+        </div>
+        {/* The second, identical half is cloned in the browser rather than
+            rendered here: it was half of this section's ~60 KB of HTML. */}
+        <MarqueeClone />
       </div>
     </div>
   );

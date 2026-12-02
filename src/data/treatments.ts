@@ -1739,7 +1739,33 @@ export const TREATMENT_COUNT_LABEL = `${Math.floor(treatments.length / 10) * 10}
  * Live-site path for a treatment. Almost all live under /ubud-bali/; the one
  * that doesn't carries an explicit `path` — see the field's note.
  */
-export function treatmentHref(treatment: Treatment): string {
+/**
+ * The treatment fields the homepage's category tabs (components/home/
+ * Treatments, a client component) actually read. Everything passed to a
+ * client component is serialized into the page's inline RSC payload, and
+ * full Treatment records (price tables, h1s, intros, popular areas…) made
+ * that one prop ~36 KB of the homepage. Trim with `toTreatmentTab` on the
+ * server before passing records in.
+ */
+export type TreatmentTab = Pick<
+  Treatment,
+  "slug" | "path" | "name" | "shortDescription" | "startingPrice" | "priceUnit" | "image" | "imagePosition"
+>;
+
+export function toTreatmentTab(t: Treatment): TreatmentTab {
+  return {
+    slug: t.slug,
+    path: t.path,
+    name: t.name,
+    shortDescription: t.shortDescription,
+    startingPrice: t.startingPrice,
+    priceUnit: t.priceUnit,
+    image: t.image,
+    imagePosition: t.imagePosition,
+  };
+}
+
+export function treatmentHref(treatment: Pick<Treatment, "slug" | "path">): string {
   return treatment.path ?? `/ubud-bali/${treatment.slug}`;
 }
 
