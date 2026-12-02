@@ -13,6 +13,8 @@ import StickyCTA from "@/components/ui/StickyCTA";
 import WhatsAppFloatingButton from "@/components/ui/WhatsAppFloatingButton";
 import HashScroll from "@/components/ui/HashScroll";
 import SanityRuntime from "@/components/sanity/SanityRuntime";
+import { DEFAULT_OG_IMAGES } from "@/lib/metadata-defaults";
+import { clinicJsonLd } from "@/lib/structured-data";
 // next/font/google downloads and self-hosts the font at build time (no
 // runtime request to Google Fonts, and no layout-shift flash of a fallback
 // font). Each font is exposed as a CSS variable on <html> rather than a
@@ -113,6 +115,7 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     locale: "en_US",
     siteName: copy.siteName,
+    images: DEFAULT_OG_IMAGES,
   },
     robots: { index: true, follow: true },
   };
@@ -129,40 +132,12 @@ export async function generateMetadata(): Promise<Metadata> {
  * or review counts are asserted here: fabricating an `aggregateRating` is
  * both a policy violation and exactly the invented-statistic the brief
  * rules out.
+ *
+ * Built in src/lib/structured-data.ts, which also gives the clinic a stable
+ * `@id` that the blog and treatment blocks reference.
  */
 function buildStructuredData(copy: SiteCopy) {
-  return {
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  name: copy.siteName,
-  description: copy.description,
-  url: SITE_URL,
-  email: copy.email,
-  telephone: copy.phoneE164,
-  hasMap: copy.mapsHref,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Jl. Raya Silungan, Lodtunduh",
-    addressLocality: "Ubud",
-    addressRegion: "Bali",
-    addressCountry: "ID",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "10:00",
-    closes: "18:00",
-  },
-    sameAs: copy.socialLinks.map((social) => social.href),
-  };
+  return clinicJsonLd(copy);
 }
 
 // The root layout renders once for every route. Putting <Header>, <Footer>,

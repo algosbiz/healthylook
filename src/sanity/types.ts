@@ -267,6 +267,8 @@ export type SanityCategory = {
 export type SanityPost = {
   _id: string;
   _type: "post";
+  /** Only selected by postBySlugQuery; used as the article's dateModified. */
+  _updatedAt?: string;
   title: string;
   slug: string;
   excerpt?: string;
