@@ -1316,7 +1316,13 @@ export default async function TreatmentDetail({ treatment }: { treatment: Treatm
                     items={faqs.map((faq, index) => ({
                       id: `${treatment.slug.replace(/\//g, "-")}-faq-${index}`,
                       question: faq.question,
-                      answer: faq.answer,
+                      // Rich text when the answer came from Studio, so its
+                      // links render; plain text for the bundled fallback.
+                      answer: faq.answerBlocks?.length ? (
+                        <SanityPortableText value={faq.answerBlocks} spacing="space-y-3" />
+                      ) : (
+                        faq.answer
+                      ),
                     }))}
                   />
                 </Reveal>
