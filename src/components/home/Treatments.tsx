@@ -14,8 +14,8 @@ import { subheadingLevel, type HeadingLevel } from "@/lib/headings";
 import {
   TREATMENT_CATEGORIES,
   treatmentHref,
-  type Treatment,
   type TreatmentCategoryId,
+  type TreatmentTab,
 } from "@/data/treatments";
 
 /**
@@ -62,7 +62,7 @@ export default function Treatments({
   copy = curatedCopy("treatments"),
   as = "h2",
 }: {
-  popular: Record<TreatmentCategoryId, Treatment[]>;
+  popular: Record<TreatmentCategoryId, TreatmentTab[]>;
   countLabel: string;
   /** Slugs carrying the badge — resolved on the server, same reason as `popular`. */
   mostPopular: string[];

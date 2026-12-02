@@ -11,7 +11,12 @@ import InternationalPatients from "@/components/home/InternationalPatients";
 import Faq from "@/components/home/Faq";
 import BlogTeaser from "@/components/home/BlogTeaser";
 import BookingSection from "@/components/home/BookingSection";
-import { TREATMENT_CATEGORIES, type Treatment, type TreatmentCategoryId } from "@/data/treatments";
+import {
+  TREATMENT_CATEGORIES,
+  toTreatmentTab,
+  type TreatmentCategoryId,
+  type TreatmentTab,
+} from "@/data/treatments";
 import {
   getMostPopularSlugs,
   getPopularTreatments,
@@ -48,10 +53,10 @@ export default async function CuratedSection({
         await Promise.all(
           TREATMENT_CATEGORIES.map(
             async (category) =>
-              [category.id, await getPopularTreatments(category.id)] as const,
+              [category.id, (await getPopularTreatments(category.id)).map(toTreatmentTab)] as const,
           ),
         ),
-      ) as Record<TreatmentCategoryId, Treatment[]>;
+      ) as Record<TreatmentCategoryId, TreatmentTab[]>;
       return (
         <Treatments
           popular={popular}
