@@ -1782,6 +1782,10 @@ export function treatmentHref(treatment: Pick<Treatment, "slug" | "path">): stri
 export const POPULAR_TREATMENT_LINKS: { label: string; href: string }[] = [
   { label: "Profhilo", href: "/ubud-bali/profhilo" },
   { label: "Botox", href: "/ubud-bali/botox" },
+  // Added 2026-12-02, not from the live WordPress footer: XERF is a priority
+  // treatment and this list is the only sitewide text link besides the menu.
+  // "XERF Treatment" rather than "XERF" matches how people search for it.
+  { label: "XERF Treatment", href: "/ubud-bali/xerf" },
   { label: "Korean Botox", href: "/ubud-bali/botox/korean" },
   { label: "Lip Filler", href: "/ubud-bali/lip-filler" },
   { label: "Dermal Fillers", href: "/ubud-bali/dermal-filler" },
