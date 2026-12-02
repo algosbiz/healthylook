@@ -19,6 +19,9 @@ import BreadcrumbJsonLd, { PageBreadcrumbJsonLd } from "@/components/shared/Brea
 import FaqJsonLd from "@/components/shared/FaqJsonLd";
 import { BLOG_CRUMB, HOME_CRUMB, toHeroCrumbs } from "@/lib/breadcrumbs";
 import { faqsFromPortableText } from "@/lib/faq-schema";
+import { brandedTitle, ogImagesOrDefault } from "@/lib/metadata-defaults";
+import JsonLd from "@/components/shared/JsonLd";
+import { blogPostingJsonLd } from "@/lib/structured-data";
 
 /**
  * The clinic's long-form articles, at the same top-level URLs the live site
@@ -94,14 +97,16 @@ export async function generateMetadata({
     const title = sanityPage.seo?.title || sanityPage.title;
     const image = sanityImageUrl(sanityPage.seo?.image);
     return {
-      title,
+      title: brandedTitle(title),
       description: sanityPage.seo?.description,
       alternates: { canonical: sanityPage.path },
       robots: sanityPage.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
       openGraph: {
         title,
         description: sanityPage.seo?.description,
-        images: image ? [{ url: image, alt: sanityPage.seo?.image?.alt || sanityPage.title }] : undefined,
+        images: ogImagesOrDefault(
+          image ? [{ url: image, alt: sanityPage.seo?.image?.alt || sanityPage.title }] : undefined,
+        ),
       },
     };
   }
@@ -111,7 +116,7 @@ export async function generateMetadata({
     const description = sanityPost.seo?.description || sanityPost.excerpt;
     const image = sanityImageUrl(sanityPost.seo?.image || sanityPost.coverImage);
     return {
-      title,
+      title: brandedTitle(title),
       description,
       alternates: { canonical: `/${sanityPost.slug}` },
       robots: sanityPost.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
@@ -119,7 +124,9 @@ export async function generateMetadata({
         title,
         description,
         type: "article",
-        images: image ? [{ url: image, alt: sanityPost.coverImage?.alt || sanityPost.title }] : undefined,
+        images: ogImagesOrDefault(
+          image ? [{ url: image, alt: sanityPost.coverImage?.alt || sanityPost.title }] : undefined,
+        ),
       },
     };
   }
@@ -127,13 +134,14 @@ export async function generateMetadata({
   if (!article) return {};
 
   return {
-    title: article.title,
+    title: brandedTitle(article.title),
     description: article.description,
     alternates: { canonical: `/${article.slug}` },
     openGraph: {
       title: article.title,
       description: article.description,
       type: "article",
+      images: ogImagesOrDefault(undefined),
     },
   };
 }
@@ -161,6 +169,17 @@ export default async function ArticlePage({
     return (
       <>
         <BreadcrumbJsonLd trail={trail} />
+        <JsonLd
+          data={blogPostingJsonLd({
+            path: `/${sanityPost.slug}`,
+            headline: sanityPost.title,
+            description: sanityPost.seo?.description || sanityPost.excerpt,
+            image: sanityImageUrl(sanityPost.seo?.image || sanityPost.coverImage),
+            datePublished: sanityPost.publishedAt,
+            dateModified: sanityPost._updatedAt,
+            section: sanityPost.categories?.[0]?.title,
+          })}
+        />
         <FaqJsonLd faqs={faqsFromPortableText(sanityPost.body)} />
         <PageHero
           eyebrow={sanityPost.categories?.[0]?.title || "Our Blog"}
@@ -199,6 +218,15 @@ export default async function ArticlePage({
   return (
     <>
       <BreadcrumbJsonLd trail={trail} />
+      {/* Migrated articles carry no publish date, so none is claimed. */}
+      <JsonLd
+        data={blogPostingJsonLd({
+          path: `/${article.slug}`,
+          headline: article.title,
+          description: article.description,
+          image: article.image,
+        })}
+      />
       <PageHero
         eyebrow="Our Blog"
         title={article.title}

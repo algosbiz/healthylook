@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSanityPage } from "@/sanity/lib/content";
 import { getSanityTreatmentExtras } from "@/sanity/lib/content";
 import { sanityImageUrl } from "@/sanity/lib/image";
+import { ogImagesOrDefault } from "@/lib/metadata-defaults";
 
 export async function getCmsPageMetadata(path: string): Promise<Metadata> {
   const page = await getSanityPage(path);
@@ -18,9 +19,9 @@ export async function getCmsPageMetadata(path: string): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: image
-        ? [{ url: image, alt: page.seo?.image?.alt || page.title }]
-        : undefined,
+      images: ogImagesOrDefault(
+        image ? [{ url: image, alt: page.seo?.image?.alt || page.title }] : undefined,
+      ),
     },
   };
 }
@@ -31,7 +32,12 @@ export async function resolvePageMetadata(
   fallback: Metadata,
 ): Promise<Metadata> {
   const page = await getSanityPage(path);
-  if (!page) return fallback;
+  if (!page) {
+    return {
+      ...fallback,
+      openGraph: { ...fallback.openGraph, images: ogImagesOrDefault(fallback.openGraph?.images) },
+    };
+  }
 
   const title = page.seo?.title;
   const description = page.seo?.description || fallback.description;
@@ -49,7 +55,7 @@ export async function resolvePageMetadata(
       description: typeof description === "string" ? description : undefined,
       images: image
         ? [{ url: image, alt: page.seo?.image?.alt || page.title }]
-        : fallback.openGraph?.images,
+        : ogImagesOrDefault(fallback.openGraph?.images),
     },
   };
 }

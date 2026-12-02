@@ -41,6 +41,9 @@ import { whatsappHrefFor } from "@/lib/constants";
 import { curatedCopy } from "@/data/sectionCopy";
 import { formatIsoDate, getTreatmentPageExtras, isPastBaliDate } from "@/data/treatmentPageExtras";
 import { Fragment } from "react";
+import JsonLd from "@/components/shared/JsonLd";
+import FaqJsonLd from "@/components/shared/FaqJsonLd";
+import { treatmentServiceJsonLd } from "@/lib/structured-data";
 
 /**
  * "Why here → How we treat you" (#safety) and "Who performs this → Treated
@@ -510,6 +513,19 @@ export default async function TreatmentDetail({ treatment }: { treatment: Treatm
   return (
     <>
       <BreadcrumbJsonLd trail={trail} />
+      <JsonLd
+        data={treatmentServiceJsonLd({
+          path: treatmentHref(treatment),
+          name: treatment.name,
+          description: treatment.answerBox?.trim() || treatment.shortDescription,
+          image: heroImage,
+          category: category?.label,
+          priceGroups: treatment.priceGroups,
+        })}
+      />
+      {/* Same questions the FAQ accordion below renders, so the markup only
+          ever describes text a reader can see on this page. */}
+      <FaqJsonLd faqs={faqs} />
       <PageHero
         eyebrow={category?.label}
         // The live page's own <h1>, not the catalogue name — see the `h1`

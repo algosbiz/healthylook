@@ -115,13 +115,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   "/privacy-policy": {
     title: "Privacy Policy - Healthy Look Aesthetic Bali",
     description:
-      "Learn how Healthy Look Aesthetic protects your personal data and privacy. Read our policy on information collection, usage, security, and client confidentiality.",
+      "How Healthy Look Aesthetic collects, uses and protects your personal data, and how we keep every client’s information confidential.",
   },
 
   "/terms-conditions": {
     title: "Terms & Conditions - Healthy Look Aesthetic Bali",
     description:
-      "Read the Terms & Conditions of Healthy Look Aesthetic Bali, including booking policies, payments, cancellations, and service guidelines for a safe, transparent experience.",
+      "Terms & Conditions of Healthy Look Aesthetic Bali: booking, payment, cancellation and service policies for a safe, transparent visit.",
   },
 };
 
@@ -153,14 +153,14 @@ export const TREATMENT_SEO: Record<string, PageSeo> = {
   // this file wherever it has a value, so live does not change until the
   // same copy is entered in Studio.
   xerf: {
-    title: "XERF in Bali (Ubud) | Doctor-Led Skin Tightening | Healthy Look",
+    title: "XERF in Ubud, Bali | Doctor-Led Skin Tightening",
     description:
       "Lift and tighten your skin with XERF in Bali, performed by our doctors in Ubud. Personalized protocol, no needles, no downtime and free Bali transfer.",
   },
   "collagen-stimulator": {
     title: "Collagen Stimulator Ubud Bali",
     description:
-      "Restore skin firmness, improve elasticity, soften wrinkles, and enhance natural collagen production with Sculptra®, Radiesse, Novuma, Juvelook Classic, and Gouri for long-lasting, natural-looking rejuvenation.",
+      "Firm skin, soften wrinkles and boost natural collagen in Ubud with Sculptra®, Radiesse, Novuma, Juvelook Classic and Gouri for natural-looking results.",
   },
   sculptra: {
     title: "Sculptra in Bali - Collagen Stimulator",
@@ -267,12 +267,12 @@ export const TREATMENT_SEO: Record<string, PageSeo> = {
       "Sculpt your toned body with muscle sculpting at Healthy Look Aesthetic in Ubud, Bali. Our CE Certified device enhances muscle definition for a fit, toned look.",
   },
   "pelvic-floor-strengthening": {
-    title: "Pelvic Floor Strengthening in Ubud | Advanced Kegel Treatment",
+    title: "Pelvic Floor Strengthening in Ubud | Kegel Treatment",
     description:
       "HIPEX uses electromagnetic frequencies to fully activate pelvic muscles, improving urinary incontinence and enhancing sexual sensation.",
   },
   "ipl-hair-removal": {
-    title: "IPL Hair Removal Ubud Bali | Painless Hair Removal Experience",
+    title: "IPL Hair Removal in Ubud Bali | Painless Treatment",
     description:
       "Achieve smooth, hair-free skin with IPL in Ubud, Bali. Our advanced technology ensures effective, comfortable treatments for long-lasting results.",
   },
@@ -287,9 +287,9 @@ export const TREATMENT_SEO: Record<string, PageSeo> = {
       "Try needle-free CO2 treatment for skin rejuvenation! It boosts collagen, reduces cellulite, fades stretch marks, and promotes smoother, more even skin.",
   },
   "autologues-micrograft-hair-restoration": {
-    title: "Autologous Hair Restoration in Bali | Stem Cell Micrograft Therapy",
+    title: "Autologous Hair Restoration in Bali | Micrograft Therapy",
     description:
-      "Regrow your hair naturally in Bali with Autologous Micrograft Therapy — a one-time, non-surgical treatment using your own stem cells for thicker hair, no scarring, and fast recovery.",
+      "Regrow hair naturally in Bali with Autologous Micrograft Therapy: a one-time, non-surgical treatment using your own stem cells. No scarring, fast recovery.",
   },
   "prp/hair": {
     title: "PRP Hair Treatments Bali | PRP Clinic in Ubud",
