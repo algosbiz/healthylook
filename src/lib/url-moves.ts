@@ -2,6 +2,13 @@
 export const URL_MOVES: Record<string, string> = {
   "/when-to-start-botox-bali": "/when-to-start-botox",
   "/eye-rejuvenaton-treatment": "/ubud-bali/eye-rejuvenaton-treatment",
+  // Blog slugs shortened 2026-12-02. They were the post titles run through a
+  // slugifier — question marks, "here-s", 84 characters for the XERF one.
+  // The Sanity documents keep their original slugs; getSanityPost() falls
+  // back to them through legacyPath(), and next.config.ts 301s the old URLs.
+  "/we-may-not-be-the-first-xerf-clinic-in-bali-but-why-do-hundreds-of-clients-choose-us": "/xerf-clinic-bali",
+  "/considering-mesotherapy-here-s-what-you-need-to-know": "/mesotherapy-guide",
+  "/xerf-vs-thermage-which-one-gives-you-better-results": "/xerf-vs-thermage",
 };
 
 /**
