@@ -4746,6 +4746,13 @@
           },
           "optional": true
         },
+        "discountPrice": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
         "unit": {
           "type": "objectAttribute",
           "value": {
@@ -5183,6 +5190,13 @@
         "optional": true
       },
       "priceUnit": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "promoBadge": {
         "type": "objectAttribute",
         "value": {
           "type": "string"

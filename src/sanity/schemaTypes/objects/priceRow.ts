@@ -26,6 +26,31 @@ export const priceRow = defineType({
       validation: (Rule) => Rule.integer().positive(),
     }),
     defineField({
+      name: "discountPrice",
+      title: "Price after discount in IDR",
+      type: "number",
+      // Typed per row, not worked out from a percentage: the clinic quotes
+      // the discounted figure itself ("5,900,000 → 5,310,000"), and the
+      // price list has to say exactly what the clinic says.
+      description:
+        "Only during a promo. Fill it in and the page shows the normal price struck through with this price next to it. Digits only, like the normal price. Empty it again when the promo ends. · ID: Hanya saat promo. Kalau diisi, harga normal tampil dicoret dan harga ini tampil di sebelahnya. Angka saja, sama seperti harga normal. Kosongkan lagi kalau promonya selesai.",
+      validation: (Rule) =>
+        Rule.integer()
+          .positive()
+          .custom((value, context) => {
+            if (typeof value !== "number") return true;
+            const price = (context.parent as { price?: unknown } | undefined)?.price;
+            if (typeof price !== "number") {
+              return "Fill in the normal price too. A row without one reads “By Consultation” and the discount is not shown.";
+            }
+            if (value >= price) {
+              return "The price after discount should be lower than the normal price.";
+            }
+            return true;
+          })
+          .warning(),
+    }),
+    defineField({
       name: "unit",
       title: "Unit",
       type: "string",
@@ -42,10 +67,15 @@ export const priceRow = defineType({
     }),
   ],
   preview: {
-    select: { title: "label", price: "price", unit: "unit" },
-    prepare: ({ title, price, unit }) => ({
+    select: { title: "label", price: "price", discountPrice: "discountPrice", unit: "unit" },
+    prepare: ({ title, price, discountPrice, unit }) => ({
       title,
-      subtitle: typeof price === "number" ? `IDR ${price.toLocaleString("id-ID")}${unit || ""}` : "By consultation",
+      subtitle:
+        typeof price !== "number"
+          ? "By consultation"
+          : typeof discountPrice === "number" && discountPrice < price
+            ? `IDR ${price.toLocaleString("id-ID")} → ${discountPrice.toLocaleString("id-ID")}${unit || ""}`
+            : `IDR ${price.toLocaleString("id-ID")}${unit || ""}`,
     }),
   },
 });

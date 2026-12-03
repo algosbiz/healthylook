@@ -67,6 +67,11 @@ export type PriceRow = {
   label: string;
   /** IDR, integer. `null` where the live site says "By Consultation". */
   price: number | null;
+  /**
+   * IDR, integer. A promo price, shown next to `price` struck through.
+   * Ignored unless it is lower than `price`.
+   */
+  discountPrice?: number;
   unit?: string;
   /**
    * The live price list's own step-by-step rundown for a package — the
@@ -261,6 +266,12 @@ export type Treatment = {
   startingPrice?: number;
   priceUnit?: string;
   priceGroups?: PriceGroup[];
+  /**
+   * Short promo line in a badge above the price table, on the treatment's
+   * own page only. Studio field "Promo badge"; was XERF-only code until
+   * 3 Dec 2026, moved so the clinic can change or remove it themselves.
+   */
+  promoBadge?: string;
   /** Longer authored copy — only where the live site actually has it. */
   intro?: string;
   popularAreas?: string[];

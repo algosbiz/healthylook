@@ -646,6 +646,7 @@ export type PriceRow = {
   _type: "priceRow";
   label?: string;
   price?: number;
+  discountPrice?: number;
   unit?: string;
   description?: string;
 };
@@ -712,6 +713,7 @@ export type Treatment = {
   performedBy?: string;
   startingPrice?: number;
   priceUnit?: string;
+  promoBadge?: string;
   priceGroups?: Array<{
     _key: string;
   } & PriceGroup>;
@@ -1274,10 +1276,11 @@ export type PageByPathQueryResult = {
 // Query: *[_type == "page" && defined(path)].path
 export type AllPagePathsQueryResult = Array<string>;
 // Variable: postBySlugQuery
-// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    excerpt,    coverImage {  _type,  asset,  alt,  caption,  uncropped,  crop,  hotspot},    publishedAt,    "categories": categories[]->{_id, title, "slug": slug.current},    body,    seo {  title,  description,  image {  _type,  asset,  alt,  caption,  uncropped,  crop,  hotspot},  noIndex}  }
+// Query: *[_type == "post" && slug.current == $slug][0]{    _id,    _type,    _updatedAt,    title,    "slug": slug.current,    excerpt,    coverImage {  _type,  asset,  alt,  caption,  uncropped,  crop,  hotspot},    publishedAt,    "categories": categories[]->{_id, title, "slug": slug.current},    body,    seo {  title,  description,  image {  _type,  asset,  alt,  caption,  uncropped,  crop,  hotspot},  noIndex}  }
 export type PostBySlugQueryResult = {
   _id: string;
   _type: "post";
+  _updatedAt: string;
   title: string | null;
   slug: string | null;
   excerpt: string | null;
@@ -1419,6 +1422,7 @@ export type AllTreatmentsQueryResult = Array<{
   performedBy?: string;
   startingPrice?: number;
   priceUnit?: string;
+  promoBadge?: string;
   priceGroups?: Array<{
     _key: string;
   } & PriceGroup>;
@@ -1780,6 +1784,7 @@ export type SiteSettingsQueryResult = {
   performedBy?: string;
   startingPrice?: number;
   priceUnit?: string;
+  promoBadge?: string;
   priceGroups?: Array<{
     _key: string;
   } & PriceGroup>;
@@ -1901,7 +1906,7 @@ declare module "@sanity/client" {
   interface SanityQueries {
     "\n  *[_type == \"page\" && path == $path][0]{\n    _id,\n    _type,\n    title,\n    path,\n    seo {\n  title,\n  description,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  noIndex\n},\n    sections[] {\n  ...,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  images[] {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  items[]{\n    ...,\n    image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n}\n  },\n  // Treatment highlights stores a reference per card; the renderer wants the\n  // slug, so it can look the treatment up in the merged catalogue rather than\n  // trusting a second copy of the name and photo.\n  highlights[]{\n    ...,\n    \"slug\": treatment->slug.current\n  }\n}\n  }\n": PageByPathQueryResult;
     "\n  *[_type == \"page\" && defined(path)].path\n": AllPagePathsQueryResult;
-    "\n  *[_type == \"post\" && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    \"slug\": slug.current,\n    excerpt,\n    coverImage {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n    publishedAt,\n    \"categories\": categories[]->{_id, title, \"slug\": slug.current},\n    body,\n    seo {\n  title,\n  description,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  noIndex\n}\n  }\n": PostBySlugQueryResult;
+    "\n  *[_type == \"post\" && slug.current == $slug][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n    \"slug\": slug.current,\n    excerpt,\n    coverImage {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n    publishedAt,\n    \"categories\": categories[]->{_id, title, \"slug\": slug.current},\n    body,\n    seo {\n  title,\n  description,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  noIndex\n}\n  }\n": PostBySlugQueryResult;
     "\n  *[_type == \"post\" && defined(slug.current)] | order(publishedAt desc){\n    _id,\n    _type,\n    title,\n    \"slug\": slug.current,\n    excerpt,\n    coverImage {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n    publishedAt,\n    \"categories\": categories[]->{_id, title, \"slug\": slug.current},\n    body,\n    seo {\n  title,\n  description,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  noIndex\n}\n  }\n": AllPostsQueryResult;
     "\n  *[_type == \"post\" && defined(slug.current)].slug.current\n": AllPostSlugsQueryResult;
     "\n  *[_type == \"treatment\" && defined(slug.current)] | order(name asc){\n    ...,\n    \"slug\": slug.current,\n    image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n    seo {\n  title,\n  description,\n  image {\n  _type,\n  asset,\n  alt,\n  caption,\n  uncropped,\n  crop,\n  hotspot\n},\n  noIndex\n}\n  }\n": AllTreatmentsQueryResult;

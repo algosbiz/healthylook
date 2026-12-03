@@ -14,6 +14,9 @@ import type { PriceGroup } from "@/data/treatments";
  * rather than a zero or a blank cell. One row on the real price list is
  * genuinely quoted that way (Dermapen stretch marks), and showing
  * "IDR 0" there would be worse than showing nothing.
+ *
+ * A row with a `discountPrice` (a promo, entered per row in Studio) shows the
+ * normal price struck through beside it. Nothing changes for a row without one.
  */
 export default function PriceTable({
   groups,
@@ -91,6 +94,29 @@ export default function PriceTable({
                 >
                   {row.price === null ? (
                     <span className={`text-label ${noteColor}`}>By Consultation</span>
+                  ) : row.discountPrice != null && row.discountPrice < row.price ? (
+                    // Stacked on a phone, where two full IDR amounts side by
+                    // side would squeeze the label column to a word per
+                    // line; side by side from `sm` up, which reads like the
+                    // clinic's own "5,900,000 → 5,310,000". The screen-reader
+                    // words are there because <s> on its own is not
+                    // announced, and two bare amounts in a row would leave
+                    // it unclear which one applies.
+                    <span className="flex flex-col items-end sm:flex-row sm:items-baseline sm:gap-2.5">
+                      <span className="sr-only">Normal price </span>
+                      <s className={`text-caption decoration-1 ${noteColor}`}>
+                        {formatIDR(row.price)}
+                      </s>
+                      <span className="sr-only">, price after discount </span>
+                      <span className="font-medium">
+                        {formatIDR(row.discountPrice)}
+                        {row.unit && (
+                          <span className={`ml-0.5 text-caption font-normal ${noteColor}`}>
+                            {row.unit}
+                          </span>
+                        )}
+                      </span>
+                    </span>
                   ) : (
                     <>
                       {formatIDR(row.price)}

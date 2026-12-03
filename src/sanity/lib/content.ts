@@ -301,12 +301,14 @@ export async function getSanityTreatments(): Promise<
       imagePosition: document.imagePosition,
       startingPrice: document.startingPrice,
       priceUnit: document.priceUnit,
+      promoBadge: document.promoBadge,
       priceGroups: document.priceGroups?.map((group) => ({
         title: group.title,
         note: group.note,
         rows: group.rows.map((row) => ({
           label: row.label,
           price: typeof row.price === "number" ? row.price : null,
+          discountPrice: typeof row.discountPrice === "number" ? row.discountPrice : undefined,
           unit: row.unit,
           description: row.description,
         })),
@@ -441,6 +443,7 @@ export async function getSanityPricingSections(): Promise<PricingSection[] | nul
       rows: group.rows.map((row) => ({
         label: row.label,
         price: typeof row.price === "number" ? row.price : null,
+        discountPrice: typeof row.discountPrice === "number" ? row.discountPrice : undefined,
         unit: row.unit,
         description: row.description,
       })),

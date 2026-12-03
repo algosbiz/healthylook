@@ -26,10 +26,8 @@ export type TreatmentPageExtras = {
   pricingTitle?: string;
   /** Paragraph between the price heading and the table. */
   pricingIntro?: string;
-  /** Small badge above the table. Not a heading. */
-  promoBadge?: string;
-  /** Last day the badge shows (Bali time), YYYY-MM-DD. Absent = no end date. */
-  promoBadgeUntil?: string;
+  // The promo badge above the table used to live here too. It is a Studio
+  // field now, "Promo badge" on the treatment: `promoBadge`.
   /** Replaces the generic "Final pricing is confirmed at consultation…" note. */
   pricingNote?: string;
   /**
@@ -59,9 +57,6 @@ export const treatmentPageExtras: Record<string, TreatmentPageExtras> = {
     pricingTitle: "How Much Does XERF Cost in Bali?",
     pricingIntro:
       "XERF is priced according to the number of shots, which depends on the area being treated. Smaller areas, such as the forehead or under the chin, require fewer shots, while a full face and neck treatment requires more. All prices are nett and inclusive of tax.",
-    // The document says "this month" and gives no end date; set
-    // promoBadgeUntil once the clinic confirms one.
-    promoBadge: "Enjoy 10% off this month",
     pricingNote:
       "If you are unsure how many shots you need, our doctor will assess your skin during the consultation, recommend the appropriate number of shots and confirm the final price before treatment begins. Pricing for XERF on the body is provided after the consultation.",
     // The step-by-step goes straight after "Why Choose Us", as in the
@@ -93,10 +88,4 @@ const MONTHS = [
 export function formatIsoDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
-}
-
-/** Whether a YYYY-MM-DD end date has passed, by the clinic's clock (WITA). */
-export function isPastBaliDate(iso: string, now = new Date()): boolean {
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(now);
-  return today > iso;
 }
