@@ -334,6 +334,7 @@ export type SanityTreatmentDocument = Omit<
       _key: string;
       label: string;
       price?: number;
+      discountPrice?: number;
       unit?: string;
       description?: string;
     }>;
@@ -377,6 +378,7 @@ export type SanityPricingSectionDocument = {
       _key: string;
       label: string;
       price?: number;
+      discountPrice?: number;
       unit?: string;
       description?: string;
     }>;

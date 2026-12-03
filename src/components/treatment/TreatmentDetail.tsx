@@ -39,7 +39,7 @@ import {
 
 import { whatsappHrefFor } from "@/lib/constants";
 import { curatedCopy } from "@/data/sectionCopy";
-import { formatIsoDate, getTreatmentPageExtras, isPastBaliDate } from "@/data/treatmentPageExtras";
+import { formatIsoDate, getTreatmentPageExtras } from "@/data/treatmentPageExtras";
 import { Fragment } from "react";
 import JsonLd from "@/components/shared/JsonLd";
 import FaqJsonLd from "@/components/shared/FaqJsonLd";
@@ -256,8 +256,8 @@ export default async function TreatmentDetail({ treatment }: { treatment: Treatm
   // Page-specific wording kept in code (src/data/treatmentPageExtras.ts).
   // Empty for every treatment that has no entry there.
   const extras = getTreatmentPageExtras(treatment.slug);
-  const showPromo =
-    !!extras.promoBadge && !(extras.promoBadgeUntil && isPastBaliDate(extras.promoBadgeUntil));
+  // Studio field "Promo badge" on the treatment; empty means no badge.
+  const promoBadge = treatment.promoBadge?.trim();
   const reviewsShown = extras.reviewsLimit ? reviews.slice(0, extras.reviewsLimit) : reviews;
   const related = (await getTreatments())
     .filter((t) => t.category === treatment.category && t.slug !== treatment.slug)
@@ -385,10 +385,10 @@ export default async function TreatmentDetail({ treatment }: { treatment: Treatm
             {extras.pricingIntro}
           </p>
         )}
-        {showPromo && (
+        {promoBadge && (
           <p className="mt-6">
             <span className="eyebrow inline-flex items-center rounded-edge bg-ink-brown px-4 py-2.5 text-white">
-              {extras.promoBadge}
+              {promoBadge}
             </span>
           </p>
         )}

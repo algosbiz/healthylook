@@ -161,6 +161,15 @@ export const treatment = defineType({
         "Printed straight after the From price, e.g. per ml, per unit. Leave empty for a flat price. · ID: Dicetak tepat setelah From price, misalnya per ml, per unit. Kosongkan kalau harganya flat.",
     }),
     defineField({
+      name: "promoBadge",
+      title: "Promo badge",
+      type: "string",
+      group: "pricing",
+      description:
+        "Optional. A short line in a dark badge above the price table on this treatment’s own page, e.g. “Enjoy 10% off this month”. Shows only when the treatment has a price table, and not on /pricing. When the promo ends, empty this together with the “Price after discount” figures. · ID: Opsional. Kalimat pendek di badge gelap di atas tabel harga di halaman treatment ini, misalnya “Enjoy 10% off this month”. Hanya tampil kalau treatment punya price table, dan tidak tampil di /pricing. Kalau promo selesai, kosongkan field ini bersama angka “Price after discount”.",
+      validation: (Rule) => Rule.max(60).warning("Keep it short: it is a one-line badge."),
+    }),
+    defineField({
       name: "priceGroups",
       title: "Price tables",
       type: "array",

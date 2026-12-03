@@ -234,7 +234,7 @@ export const COLLECTIONS: Collection[] = [
         name: "priceGroups",
         label: "Price table",
         type: "json",
-        help: 'A list of groups: [{"title":"…","rows":[{"label":"…","price":1000000,"unit":"/unit"}],"note":"…"}].',
+        help: 'A list of groups: [{"title":"…","rows":[{"label":"…","price":1000000,"unit":"/unit"}],"note":"…"}]. For a promo, add "discountPrice":900000 to a row.',
       },
 
       { name: "popularAreasTitle", label: "Popular areas heading", type: "text" },
