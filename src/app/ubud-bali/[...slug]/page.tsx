@@ -7,7 +7,6 @@ import PageBuilder from "@/components/sanity/PageBuilder";
 import { PageBreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd";
 import { getSanityPage } from "@/sanity/lib/content";
 import { resolveTreatmentMetadata } from "@/sanity/lib/metadata";
-import { getTreatmentPageExtras } from "@/data/treatmentPageExtras";
 
 /**
  * /ubud-bali/[...slug] — treatment detail
@@ -70,10 +69,6 @@ export async function generateMetadata({
       title: seo.title,
       description: seo.description,
       images: treatment.image ? [{ url: treatment.image, alt: treatment.name }] : undefined,
-      // XERF only for now. `url` is made absolute by the layout's metadataBase.
-      ...(getTreatmentPageExtras(treatment.slug).openGraphTypeAndUrl
-        ? { type: "website" as const, url: path }
-        : {}),
     },
   };
   return resolveTreatmentMetadata(treatment.slug, path, fallback);

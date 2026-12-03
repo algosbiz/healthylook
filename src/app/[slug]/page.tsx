@@ -19,7 +19,7 @@ import BreadcrumbJsonLd, { PageBreadcrumbJsonLd } from "@/components/shared/Brea
 import FaqJsonLd from "@/components/shared/FaqJsonLd";
 import { BLOG_CRUMB, HOME_CRUMB, toHeroCrumbs } from "@/lib/breadcrumbs";
 import { faqsFromPortableText } from "@/lib/faq-schema";
-import { brandedTitle, ogImagesOrDefault } from "@/lib/metadata-defaults";
+import { brandedTitle, ogImagesOrDefault, withOpenGraphTypeAndUrl } from "@/lib/metadata-defaults";
 import JsonLd from "@/components/shared/JsonLd";
 import { blogPostingJsonLd } from "@/lib/structured-data";
 
@@ -96,7 +96,7 @@ export async function generateMetadata({
   if (sanityPage) {
     const title = sanityPage.seo?.title || sanityPage.title;
     const image = sanityImageUrl(sanityPage.seo?.image);
-    return {
+    return withOpenGraphTypeAndUrl({
       title: brandedTitle(title),
       description: sanityPage.seo?.description,
       alternates: { canonical: sanityPage.path },
@@ -108,14 +108,14 @@ export async function generateMetadata({
           image ? [{ url: image, alt: sanityPage.seo?.image?.alt || sanityPage.title }] : undefined,
         ),
       },
-    };
+    });
   }
   const sanityPost = await getSanityPost(slug);
   if (sanityPost) {
     const title = sanityPost.seo?.title || sanityPost.title;
     const description = sanityPost.seo?.description || sanityPost.excerpt;
     const image = sanityImageUrl(sanityPost.seo?.image || sanityPost.coverImage);
-    return {
+    return withOpenGraphTypeAndUrl({
       title: brandedTitle(title),
       description,
       alternates: { canonical: `/${sanityPost.slug}` },
@@ -128,12 +128,12 @@ export async function generateMetadata({
           image ? [{ url: image, alt: sanityPost.coverImage?.alt || sanityPost.title }] : undefined,
         ),
       },
-    };
+    });
   }
   const article = await getArticleBySlug(slug);
   if (!article) return {};
 
-  return {
+  return withOpenGraphTypeAndUrl({
     title: brandedTitle(article.title),
     description: article.description,
     alternates: { canonical: `/${article.slug}` },
@@ -143,7 +143,7 @@ export async function generateMetadata({
       type: "article",
       images: ogImagesOrDefault(undefined),
     },
-  };
+  });
 }
 
 export default async function ArticlePage({
