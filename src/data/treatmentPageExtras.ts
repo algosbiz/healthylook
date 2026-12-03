@@ -48,6 +48,14 @@ export type TreatmentPageExtras = {
   reviewsLimit?: number;
   closingTitle?: string;
   closingIntro?: string;
+  /**
+   * Add og:type "website" and og:url (the page's canonical URL) to the share
+   * tags. The root layout sets og:type, but a page that sets its own
+   * openGraph replaces the layout's whole object, so treatment pages lost it.
+   * Asked for on XERF first (3 Dec 2026); the plan is every treatment once
+   * this one checks out.
+   */
+  openGraphTypeAndUrl?: boolean;
 };
 
 export const treatmentPageExtras: Record<string, TreatmentPageExtras> = {
@@ -77,6 +85,7 @@ export const treatmentPageExtras: Record<string, TreatmentPageExtras> = {
     closingTitle: "Ready for Firmer, Lifted Skin?",
     closingIntro:
       "Book a consultation with our doctors for an honest assessment of whether XERF is right for you. Complimentary private transfer is available from anywhere in Bali*.",
+    openGraphTypeAndUrl: true,
   },
 };
 
