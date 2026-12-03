@@ -146,7 +146,9 @@ function MarqueeRow({
   const half = Array.from({ length: repeats }, () => items).flat();
 
   return (
-    <div className="group marquee-mask overflow-hidden" aria-hidden="true">
+    // data-ld-group: one picture on screen releases the whole row, its
+    // client-side copy included (see scripts/defer-next-scripts.mjs).
+    <div className="group marquee-mask overflow-hidden" aria-hidden="true" data-ld-group="">
       <div
         // Paused until <MarqueeClone> has built the second half — see there.
         data-marquee-pending=""
@@ -203,7 +205,7 @@ export default async function Testimonials({
     // BookingSection owns the lime band. Two adjacent sections in the same
     // tone read as one long undifferentiated block, which is exactly what
     // the alternating-background rhythm exists to prevent.
-    <section className="bg-wash py-section">
+    <section className="cv-auto bg-wash py-section">
       <Container>
         <Reveal className="flex justify-center">
           <span className="inline-flex items-center gap-2.5 rounded-edge bg-ink-brown px-4 py-2.5">

@@ -40,7 +40,7 @@ export default async function InternationalPatients({
 }: { copy?: SectionCopy<"internationalPatients">; as?: HeadingLevel } = {}) {
   const copy = await getSiteCopy();
   return (
-    <section className="bg-ink-brown py-section text-white">
+    <section className="cv-auto bg-ink-brown py-section text-white">
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">

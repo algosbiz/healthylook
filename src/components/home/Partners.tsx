@@ -68,6 +68,11 @@ export default async function Partners({
       <Reveal delay={100}>
         <div
           data-marquee-pending=""
+          // One picture reaching the screen releases the whole strip, the
+          // client-side copy included (scripts/defer-next-scripts.mjs):
+          // logos clipped by this box would otherwise load only as they
+          // slide in, and show up blank for a moment.
+          data-ld-group=""
           className="group relative mt-10 flex overflow-hidden"
           style={{
             maskImage:

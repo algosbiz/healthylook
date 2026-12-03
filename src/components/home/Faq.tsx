@@ -48,7 +48,7 @@ export default async function Faq({
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-paper py-section">
+    <section className="cv-auto bg-paper py-section">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-4">

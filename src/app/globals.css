@@ -606,6 +606,24 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/*
+ * For sections that sit far below the first screen (footer, booking form,
+ * reviews, FAQ, blog teaser). The browser skips their layout and paint
+ * until they come near the viewport, so the first screen is laid out
+ * sooner, and a font weight used only down there is not fetched at open.
+ *
+ * `content-visibility` contains paint: anything that overflows the
+ * section's box would be clipped. Only put this on self-contained,
+ * full-width sections with no negative margins, nothing overlapping the
+ * section above, and no position:fixed children. `auto 900px` is a first
+ * guess at the height; once the section has rendered the browser
+ * remembers its real height (`auto`), so the scrollbar settles.
+ */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* Continuous marquee for the partner-brand strip. Duplicated content in
    the markup plus a -50% translate is what makes the loop seamless. */
 @keyframes marquee {

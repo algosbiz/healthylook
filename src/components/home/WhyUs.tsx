@@ -79,7 +79,7 @@ export default async function WhyUs({
 
             <Reveal delay={280} variant="image" className="mt-12 hidden lg:block">
               <Img
-                src="/images/clinic/devices.jpg"
+                src="/images/clinic/devices.webp"
                 alt="Premium aesthetic devices used at Healthy Look Aesthetic"
                 aspect="landscape"
                 sizes="(max-width: 1024px) 100vw, 40vw"

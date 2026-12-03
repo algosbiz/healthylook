@@ -39,7 +39,7 @@ export default async function BlogTeaser({
   const featured = articles.slice(0, FEATURED_COUNT);
 
   return (
-    <section className="bg-background py-section">
+    <section className="cv-auto bg-background py-section">
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

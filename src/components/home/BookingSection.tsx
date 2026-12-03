@@ -34,7 +34,7 @@ export default async function BookingSection({
   const copy = await getSiteCopy();
   const FormHeading = subheadingLevel(Heading);
   return (
-    <section id="book" className="scroll-mt-24 bg-section py-section">
+    <section id="book" className="cv-auto scroll-mt-24 bg-section py-section">
       <Container>
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">

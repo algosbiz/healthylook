@@ -40,6 +40,10 @@ export default function MarqueeClone() {
       .querySelectorAll<HTMLElement>("a, button, input, [tabindex]")
       .forEach((node) => node.setAttribute("tabindex", "-1"));
     host.appendChild(copy);
+    // The copy carries the source's pictures as they are right now, which in
+    // production may still be held (`data-ld-src`, scripts/defer-next-scripts.mjs).
+    // The loader only watches what it has seen, so ask it to look again.
+    document.dispatchEvent(new Event("ld:watch"));
 
     host.closest("[data-marquee-pending]")?.removeAttribute("data-marquee-pending");
   }, []);

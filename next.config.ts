@@ -180,6 +180,16 @@ const nextConfig: NextConfig = {
    */
   skipTrailingSlashRedirect: true,
 
+  /**
+   * The page's stylesheet goes into the HTML as a <style> instead of a
+   * <link> the browser must fetch before it can paint anything. On a
+   * throttled phone that one ~16 KB (brotli) request costs a full round
+   * trip of render-blocking time, and the fonts it names can only be
+   * discovered after it arrives. Production builds only; `next dev` is
+   * unchanged. Same setting as the diving-komodo site.
+   */
+  experimental: { inlineCss: true },
+
   async redirects() {
     const routes = [
       ...Object.entries(URL_MOVES).map(([source, destination]) => ({ source, destination, statusCode: 301 })),

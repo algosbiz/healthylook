@@ -97,7 +97,7 @@ export default async function Footer() {
   ).filter((post): post is NonNullable<typeof post> => Boolean(post));
 
   return (
-    <footer className="bg-ink-brown text-white/70">
+    <footer className="cv-auto bg-ink-brown text-white/70">
       <Container className="grid gap-x-10 gap-y-10 py-10 lg:grid-cols-[12fr_15fr_9fr_11fr]">
         {/* Brand + contact */}
         <div>

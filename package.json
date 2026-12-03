@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "node scripts/defer-next-scripts.mjs",
     "dev": "next dev -p 3006",
+    "prebuild": "node scripts/defer-next-scripts.mjs",
     "build": "node scripts/build.cjs",
     "start": "next start",
     "lint": "eslint",

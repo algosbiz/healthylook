@@ -13,6 +13,8 @@ import StickyCTA from "@/components/ui/StickyCTA";
 import WhatsAppFloatingButton from "@/components/ui/WhatsAppFloatingButton";
 import HashScroll from "@/components/ui/HashScroll";
 import SanityRuntime from "@/components/sanity/SanityRuntime";
+import DeferMarker from "@/components/DeferMarker";
+import Hydrated from "@/components/Hydrated";
 import { DEFAULT_OG_IMAGES } from "@/lib/metadata-defaults";
 import { clinicJsonLd } from "@/lib/structured-data";
 // next/font/google downloads and self-hosts the font at build time (no
@@ -248,6 +250,13 @@ export default async function RootLayout({
           <WhatsAppFloatingButton />
         </PublicChrome>
         <SanityRuntime />
+        {/* Tells scripts/defer-next-scripts.mjs this page may have its
+            bundle deferred and its lazy pictures held (public pages only,
+            never draft mode), and tells the loader when React is ready. */}
+        <PublicChrome>
+          <DeferMarker />
+        </PublicChrome>
+        <Hydrated />
       </body>
     </html>
   );
