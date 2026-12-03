@@ -290,6 +290,11 @@ const nextConfig: NextConfig = {
       { source: "/exosome-ubud-bali", destination: "/ubud-bali/exosome", statusCode: 301 },
       { source: "/fat-cellulite-treatment-in-bali", destination: "/ubud-bali/fat-cellulite", statusCode: 301 },
       { source: "/collagen-stimulator-bali", destination: "/ubud-bali/collagen-stimulator", statusCode: 301 },
+      // Not the treatment above: the old site served WordPress post 452 here
+      // (Wayback, May 2026), the Gouri article that was later re-slugged to
+      // /liquid-lifting. Found 404ing in a 3 Dec 2026 check of every
+      // archived old-site URL.
+      { source: "/collagen-stimulator", destination: "/liquid-lifting", statusCode: 301 },
       { source: "/dermal-filler-ubud-bali", destination: "/ubud-bali/dermal-filler", statusCode: 301 },
       { source: "/salmon-dna-treatment-ubud-bali", destination: "/ubud-bali/salmon-dna", statusCode: 301 },
       { source: "/pelvic-floor-strengthening-ubud-bali", destination: "/ubud-bali/pelvic-floor-strengthening", statusCode: 301 },
