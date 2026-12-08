@@ -180,6 +180,15 @@ const nextConfig: NextConfig = {
    */
   skipTrailingSlashRedirect: true,
 
+  /**
+   * Google Ads landing page for XERF, a standalone HTML file so it shares no
+   * menu or footer data with the main site (that data mentions Botox, which
+   * got the ad restricted). See the comment at the top of the file.
+   */
+  async rewrites() {
+    return [{ source: "/xerf-bali{/}?", destination: "/landing/xerf-bali.html" }];
+  },
+
   async redirects() {
     const routes = [
       ...Object.entries(URL_MOVES).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
