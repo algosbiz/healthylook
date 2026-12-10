@@ -144,6 +144,65 @@
   .bar .btn{width:100%}
   @media (min-width:768px){.bar{display:none}}
   @media (max-width:767px){body{padding-bottom:72px}}
+
+  /* in-page menu */
+  .menu{border-top:1px solid var(--hair);background:#fff}
+  .menu ul{list-style:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:var(--page);margin:0 auto;padding:0 var(--gutter)}
+  .menu ul::-webkit-scrollbar{display:none}
+  .menu a{display:block;white-space:nowrap;padding:12px 12px;font-size:.8125rem;color:var(--text-2);text-decoration:none;border-bottom:2px solid transparent}
+  .menu a:hover,.menu a.on{color:var(--gold-strong);border-bottom-color:var(--gold)}
+  @media (min-width:1024px){.menu ul{justify-content:center}}
+  section[id]{scroll-margin-top:130px}
+
+  /* how it works */
+  .steps{list-style:none;display:grid;gap:16px;margin-top:32px;counter-reset:s}
+  .steps li{counter-increment:s;background:var(--paper);border:1px solid var(--hair);border-radius:var(--radius);padding:20px 20px 20px 64px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--gold-strong);color:#fff;display:grid;place-items:center;font-size:.875rem;font-weight:500}
+  .steps b{display:block;color:var(--ink);font-weight:500}
+  .steps span{font-size:.9375rem;color:var(--text-2)}
+  @media (min-width:768px){.steps{grid-template-columns:1fr 1fr}}
+  .compare{margin-top:40px;border:1px solid var(--hair);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .compare figcaption{padding:12px 16px;font-size:.8125rem;color:var(--muted);border-top:1px solid var(--hair)}
+
+  /* doctors */
+  .docs{display:grid;gap:24px;margin-top:40px}
+  .doc{display:grid;gap:20px;background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:20px}
+  .doc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:var(--radius);background:var(--wash)}
+  .doc .role{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-strong)}
+  .doc h3{font-size:1.25rem;margin-top:4px}
+  .doc p{margin-top:12px;font-size:.9375rem;color:var(--text-2)}
+  .verify{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.8125rem;color:var(--gold-strong);text-decoration:none;border:1px solid var(--hair);border-radius:var(--radius);padding:8px 12px}
+  .verify:hover{border-color:var(--gold)}
+  @media (min-width:640px){.doc{grid-template-columns:200px 1fr;align-items:start}}
+  @media (min-width:1024px){.docs{grid-template-columns:1fr 1fr}}
+
+  /* reviews */
+  .reviews{background:var(--paper)}
+  .quotes{display:grid;gap:20px;margin-top:40px}
+  .quote{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .quote p{color:var(--text);font-size:.9375rem;flex:1}
+  .quote p::before{content:"“";display:block;font-size:2.5rem;line-height:1;color:var(--accent);margin-bottom:4px}
+  .quote footer{all:unset;display:block;margin-top:16px;font-size:.8125rem;color:var(--muted)}
+  .quote footer b{color:var(--ink);font-weight:500}
+  @media (min-width:640px){.quotes{grid-template-columns:1fr 1fr}}
+  @media (min-width:1024px){.quotes{grid-template-columns:repeat(3,1fr)}}
+  .center{text-align:center}
+  .sub{color:var(--text-2);margin-top:12px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:40px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+  .gallery .wide{grid-column:span 2;aspect-ratio:2/1}
+  @media (min-width:768px){.gallery{grid-template-columns:repeat(4,1fr)}.gallery .wide{grid-row:span 2;aspect-ratio:auto;height:100%}}
+
+  /* location */
+  .loc{display:grid;gap:32px;align-items:start}
+  .loc iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--radius);background:var(--wash)}
+  .loc ul{list-style:none;display:grid;gap:18px;margin-top:24px}
+  .loc li span{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  .loc li a{color:var(--gold-strong)}
+  @media (min-width:768px){.loc{grid-template-columns:1fr 1.2fr}}
+  .social{display:flex;gap:16px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -156,6 +215,18 @@
       <a class="btn btn-primary btn-sm" href="https://wa.me/6282221009191?text=Hi%2C%20I'd%20like%20to%20book%20a%20XERF%20consultation." target="_blank" rel="noopener">Book via WhatsApp</a>
     </div>
   </div>
+  <nav class="menu" aria-label="On this page">
+    <ul>
+      <li><a href="#about">About XERF</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#doctors">Our doctors</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#clinic">The clinic</a></li>
+      <li><a href="#pricing">Prices</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
@@ -184,7 +255,7 @@
     </dl>
   </div>
 
-  <section class="what">
+  <section class="what" id="about">
     <div class="wrap narrow">
       <h2>What is XERF?</h2>
       <p>XERF is an advanced non-surgical skin tightening technology developed by Cynosure Lutronic. It is the first monopolar radiofrequency system to combine two frequencies, 6.78 MHz and 2 MHz, so heat reaches the superficial, middle and deeper layers of the skin — including the SMAS, the layer addressed in a surgical facelift.</p>
@@ -201,6 +272,22 @@
     </div>
   </section>
 
+  <section id="how">
+    <div class="wrap narrow">
+      <h2>How your XERF treatment works</h2>
+      <ol class="steps">
+        <li><b>Doctor consultation</b><span>Our doctor assesses your facial anatomy and skin laxity, and recommends the number of shots and treatment areas.</span></li>
+        <li><b>Numbing cream</b><span>We apply numbing cream before the treatment to keep you comfortable.</span></li>
+        <li><b>Your treatment</b><span>60–120 minutes. Heat is delivered in short, controlled pulses with integrated cooling — most patients feel warmth rather than pain.</span></li>
+        <li><b>Results</b><span>Some tightening right away, more noticeable change at 4–6 weeks, and the best result at around 3 months.</span></li>
+      </ol>
+      <figure class="compare">
+        <img src="/images/treatments/xerf-rf-comparison.jpg" alt="Comparison of bipolar RF, single monopolar RF and XERF dual monopolar RF penetration depth" width="1287" height="616" loading="lazy">
+        <figcaption>Why two frequencies matter: XERF's dual monopolar RF (6.78 MHz + 2 MHz) reaches the deep layers with less pain than conventional RF.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="why">
     <div class="wrap">
       <h2>Why choose us for XERF</h2>
@@ -213,6 +300,64 @@
         <div class="card"><h3>Free private transfer</h3><p>Complimentary pick-up and drop-off anywhere in Bali*.</p></div>
       </div>
       <p class="note">*Terms apply.</p>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <div class="wrap">
+      <h2 class="center">Meet your doctors</h2>
+      <p class="sub center">Your XERF treatment is always performed by one of our licensed doctors.</p>
+      <div class="docs">
+        <article class="doc">
+          <img src="/images/doctors/dr-irene.webp" alt="Dr. Irene Sienatra, Head Doctor" width="400" height="500" loading="lazy">
+          <div>
+            <p class="role">Head Doctor</p>
+            <h3>Dr. Irene Sienatra, M.Biomed AAM</h3>
+            <p>An internationally trained aesthetic doctor with 7+ years of experience. She earned her Bachelor of Medicine with cum laude honors from Airlangga University, then a master's degree in Anti-Aging Medicine, again cum laude.</p>
+            <p>Known for her honest, evidence-based approach, she personally tried and compared several monopolar RF devices before choosing XERF for the clinic.</p>
+            <a class="verify" href="https://satusehat.kemkes.go.id/sdmk/nakes/VY00001341254007" target="_blank" rel="noopener">✓ Verify licence · Ministry of Health (SATUSEHAT)</a>
+          </div>
+        </article>
+        <article class="doc">
+          <img src="/images/doctors/dr-jessika.jpg" alt="Dr. Jessika Sobaevana, Aesthetic Doctor" width="400" height="500" loading="lazy">
+          <div>
+            <p class="role">Aesthetic Doctor</p>
+            <h3>Dr. Jessika Sobaevana</h3>
+            <p>A dedicated aesthetic physician who earned her medical degree from UPN Veteran Jakarta with outstanding academic achievement.</p>
+            <p>Practising aesthetic medicine since 2021, with extensive experience in energy-based device treatments, she is committed to results that are natural, harmonious and tailored to each patient.</p>
+            <a class="verify" href="https://satusehat.kemkes.go.id/sdmk/nakes/IK00001476330475" target="_blank" rel="noopener">✓ Verify licence · Ministry of Health (SATUSEHAT)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <h2 class="center">What our patients say</h2>
+      <p class="sub center">Reviews of our doctors and skin treatments, from Google and Fresha.</p>
+      <div class="quotes">
+        <blockquote class="quote"><p>I had the HIFU treatment for face neck and jowel area. Absolutely fabulous treatment visible reduction in my sagging skin and very professional staff. Would not hesitate to recommend to others.</p><footer><b>Sheri Mac</b> · Google</footer></blockquote>
+        <blockquote class="quote"><p>Absolutely recommended!! Dr. Irene is amazing, the staff are all so friendly and lovely. I feel and see the results of my HIFU treatment already! I will definitely be back ❤️❤️❤️</p><footer><b>Rachel Alexsander</b> · Google</footer></blockquote>
+        <blockquote class="quote"><p>I love the idea of an aesthetic clinic inside a 5-star resort. You got to chill n enjoy the psyche refresh and get a makeover all at the same time! The staffs were all very efficient and accommodating. The doctor was very skilled, she recommended treatments I have been on the fence about getting but was too nervous to try, but finally braved myself. I'm so glad I did, because the results are glowing ❤️❤️</p><footer><b>Alina</b> · Google</footer></blockquote>
+        <blockquote class="quote"><p>I received the Sylfirm X RF micro-needling with exosomes on face, neck and décolletage and a week later I definitely recommend this for skin rejuvenation. I've noticed a considerable difference in my skin, and the recovery was very quick. The clinic is high quality service, facilities and cleanliness. The doctor who performed the treatment was very professional and thorough. I've had RF before yet this was the best application I've received. I will be returning.</p><footer><b>Fiona</b> · Fresha</footer></blockquote>
+        <blockquote class="quote"><p>I was really impressed with the HIFU treatment. I saw results immediately and it just got better over time. It was not painful and a great way to lift and tighten the skin with no downtime. The Dr was very professional and understood my needs. I have told my friends to do it! Highly recommend.</p><footer><b>Norma</b> · Google</footer></blockquote>
+        <blockquote class="quote"><p>Dr Irene was so lovely! I felt safe and all of the staff are amazing. I would definitely recommend. I had HIFU to my lower face and dermapen on my thighs. Everything was very clean and professional. I will be back next time to do more!! 5 stars for sure 🩵</p><footer><b>Alana Willis</b> · Google</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="clinic">
+    <div class="wrap">
+      <h2 class="center">Inside our clinic at Ubud Nyuh Bali Resort</h2>
+      <p class="sub center">A private, tranquil clinic surrounded by greenery, just outside Ubud.</p>
+      <div class="gallery">
+        <img class="wide" src="/images/clinic/reception.jpg" alt="Clinic reception at Ubud Nyuh Bali Resort" loading="lazy">
+        <img src="/images/clinic/clinic-01.jpg" alt="Doctor and therapist with a patient in a treatment room" loading="lazy">
+        <img src="/images/clinic/clinic-03.jpg" alt="Doctor performing an energy-based facial treatment" loading="lazy">
+        <img src="/images/clinic/clinic-07.jpg" alt="Consultation beside a treatment device" loading="lazy">
+        <img src="/images/clinic/clinic-08.jpg" alt="Bright treatment room with garden views" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -234,7 +379,7 @@
     </div>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <div class="wrap narrow">
       <h2>XERF questions</h2>
       <details><summary>Who will perform my XERF treatment?</summary><p>Your XERF treatment is always performed by one of our licensed doctors. Our doctors personally plan and perform every treatment and never delegate it to a nurse or therapist.</p></details>
@@ -247,6 +392,22 @@
       <details><summary>Will XERF make my face lose fat?</summary><p>No. A 2025 preclinical study of dual-frequency monopolar RF found no evidence of fat cell death, and a 2026 clinical study of XERF found no evidence of fat loss or significant net changes in facial volume at 3 months.</p></details>
       <details><summary>Is XERF safe for dark skin?</summary><p>XERF is generally considered safe across different skin types. As radiofrequency does not target melanin, the risk of pigment-related side effects is comparatively low, and real-time impedance monitoring helps tailor the energy delivery to your skin.</p></details>
       <details><summary>Where is the clinic?</summary><p>Our doctor-led clinic is inside Ubud Nyuh Bali Resort in Ubud, and we offer complimentary private transfer from anywhere in Bali*.</p></details>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="wrap loc">
+      <div>
+        <h2>Find us in Ubud</h2>
+        <p class="sub">Our clinic is inside Ubud Nyuh Bali Resort. We offer complimentary private pick-up and drop-off anywhere in Bali*.</p>
+        <ul>
+          <li><span>Address</span><a href="https://maps.app.goo.gl/PQvW7nnn4WaDgyrw9?g_st=ic" target="_blank" rel="noopener">Raya Silungan st Lodtunduh Ubud Bali at Ubud Nyuh Bali Resort</a></li>
+          <li><span>Opening hours</span>Opens Everyday 10.00 - 18.00</li>
+          <li><span>Phone / WhatsApp</span><a href="tel:+6282221009191">+62 822-2100-9191</a></li>
+          <li><span>Follow us</span><div class="social"><a href="https://www.instagram.com/healthylook_aesthetic" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/healthylook.aesthetic" target="_blank" rel="noopener">Facebook</a></div></li>
+        </ul>
+      </div>
+      <iframe title="Map of Healthy Look Aesthetic at Ubud Nyuh Bali Resort" src="https://www.google.com/maps?q=Ubud+Nyuh+Bali+Resort,+Lodtunduh,+Ubud,+Bali&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 
