@@ -127,7 +127,7 @@
 
   /* footer */
   footer{background:var(--ink-brown);color:rgba(255,255,255,.8);font-size:.875rem}
-  footer .main{display:grid;gap:40px;padding:56px 0}
+  footer .main{display:grid;gap:40px;padding:56px var(--gutter)}
   footer img{height:48px;width:auto;filter:brightness(0) invert(1)}
   footer .tag{margin-top:16px;max-width:260px}
   footer ul{list-style:none;display:grid;gap:12px}
@@ -203,6 +203,36 @@
   .loc li a{color:var(--gold-strong)}
   @media (min-width:768px){.loc{grid-template-columns:1fr 1.2fr}}
   .social{display:flex;gap:16px;margin-top:4px}
+
+  /* ── mobile pass ── */
+  img{height:auto}
+  .zoom{display:block;position:relative}
+  .zoom::after{content:"Tap to enlarge";position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:var(--radius);background:rgba(58,44,24,.75);color:#fff;font-size:.6875rem;letter-spacing:.05em}
+  @media (min-width:768px){.zoom::after{display:none}}
+  .loc li a,footer .main a:not(.btn),footer .legal a,.social a{display:inline-block;padding:10px 0;margin:-10px 0}
+  footer .legal nav{gap:24px}
+  @media (max-width:767px){
+    .top .wrap{height:64px}
+    .top img{height:38px}
+    .top .btn{display:none}
+    .top .phone{display:inline;margin:0;font-size:.875rem;color:var(--gold-strong);padding:12px 0}
+    .menu{position:relative}
+    .menu::after{content:"";position:absolute;top:0;right:0;bottom:1px;width:40px;background:linear-gradient(to right,rgba(255,255,255,0),#fff);pointer-events:none}
+    section[id]{scroll-margin-top:110px}
+    section{padding:48px 0}
+    .hero .btns .btn{flex:1 1 100%}
+    .hero figure{aspect-ratio:4/3;background:#fff}
+    .hero figure img{object-fit:contain}
+    .doc img{width:140px}
+    .quotes{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:32px calc(-1*var(--gutter)) 0;padding:0 var(--gutter) 8px;scrollbar-width:none}
+    .quotes::-webkit-scrollbar{display:none}
+    .quote{flex:0 0 85%;scroll-snap-align:center}
+    .quote p{display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+    .quote.open p{-webkit-line-clamp:unset;display:block}
+    .quote .more{all:unset;cursor:pointer;margin-top:8px;font-size:.8125rem;color:var(--gold-strong);padding:8px 0}
+    .swipe{display:block;text-align:center;margin-top:12px;font-size:.75rem;color:var(--muted)}
+  }
+  @media (min-width:768px){.swipe{display:none}}
 </style>
 </head>
 <body>
@@ -268,7 +298,7 @@
         <li>Neck and décolletage</li>
         <li>Selected body areas, such as the postpartum abdomen</li>
       </ul>
-      <img class="figure-wide" src="/images/treatments/xerf-multi-layer-targeting.jpg" alt="How XERF's two frequencies reach superficial, middle and deep skin layers" loading="lazy">
+      <a class="zoom figure-wide" href="/images/treatments/xerf-multi-layer-targeting.jpg" target="_blank"><img src="/images/treatments/xerf-multi-layer-targeting.jpg" alt="How XERF's two frequencies reach superficial, middle and deep skin layers" loading="lazy"></a>
     </div>
   </section>
 
@@ -282,7 +312,7 @@
         <li><b>Results</b><span>Some tightening right away, more noticeable change at 4–6 weeks, and the best result at around 3 months.</span></li>
       </ol>
       <figure class="compare">
-        <img src="/images/treatments/xerf-rf-comparison.jpg" alt="Comparison of bipolar RF, single monopolar RF and XERF dual monopolar RF penetration depth" width="1287" height="616" loading="lazy">
+        <a class="zoom" href="/images/treatments/xerf-rf-comparison.jpg" target="_blank"><img src="/images/treatments/xerf-rf-comparison.jpg" alt="Comparison of bipolar RF, single monopolar RF and XERF dual monopolar RF penetration depth" width="1287" height="616" loading="lazy"></a>
         <figcaption>Why two frequencies matter: XERF's dual monopolar RF (6.78 MHz + 2 MHz) reaches the deep layers with less pain than conventional RF.</figcaption>
       </figure>
     </div>
@@ -344,6 +374,7 @@
         <blockquote class="quote"><p>I was really impressed with the HIFU treatment. I saw results immediately and it just got better over time. It was not painful and a great way to lift and tighten the skin with no downtime. The Dr was very professional and understood my needs. I have told my friends to do it! Highly recommend.</p><footer><b>Norma</b> · Google</footer></blockquote>
         <blockquote class="quote"><p>Dr Irene was so lovely! I felt safe and all of the staff are amazing. I would definitely recommend. I had HIFU to my lower face and dermapen on my thighs. Everything was very clean and professional. I will be back next time to do more!! 5 stars for sure 🩵</p><footer><b>Alana Willis</b> · Google</footer></blockquote>
       </div>
+      <p class="swipe">← Swipe for more reviews →</p>
     </div>
   </section>
 
@@ -442,6 +473,20 @@
     </div>
   </div>
 </footer>
+
+<script>
+  // Mobile only: long reviews are clamped to 8 lines; add "Read more" where text is cut.
+  if (matchMedia('(max-width:767px)').matches) {
+    document.querySelectorAll('.quote').forEach(function (q) {
+      var p = q.querySelector('p');
+      if (p.scrollHeight <= p.clientHeight + 2) return;
+      var b = document.createElement('button');
+      b.className = 'more'; b.type = 'button'; b.textContent = 'Read more';
+      b.onclick = function () { var o = q.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; };
+      p.after(b);
+    });
+  }
+</script>
 
 <div class="bar"><a class="btn btn-primary" href="https://wa.me/6282221009191?text=Hi%2C%20I'd%20like%20to%20book%20a%20XERF%20consultation." target="_blank" rel="noopener">Book via WhatsApp</a></div>
 
